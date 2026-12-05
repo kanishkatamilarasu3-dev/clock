@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SUNDIAL | World Clock</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .world-clock-page {
+            min-height: 75vh;
+            padding: 50px 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .world-clock-container {
+            width: 100%;
+            max-width: 850px;
+            background: #fffdf8;
+            padding: 45px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(120, 75, 42, 0.12);
+        }
+
+        .world-clock-container h1 {
+            font-family: "Playfair Display", serif;
+            font-size: 38px;
+            color: #29211d;
+            margin-bottom: 10px;
+        }
+
+        .world-description {
+            color: #81766f;
+            margin-bottom: 40px;
+        }
+
+        .world-icon {
+            font-size: 55px;
+            margin-bottom: 12px;
+        }
+
+        .world-clock-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .city-card {
+            min-height: 155px;
+            background: #f2f0e6;
+            border: 1px solid #e8e2d5;
+            border-radius: 17px;
+            padding: 22px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .city-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .city-card:first-child {
+            background: #f5dfd2;
+            border-color: #c99bc7;
+        }
+
+        .city-name {
+            color: #77718a;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .city-time {
+            color: #c66e56;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(23px, 4vw, 32px);
+            font-weight: bold;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .city-date {
+            color: #99908a;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .live-status {
+            margin-top: 30px;
+            color: #99908a;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .live-dot {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            background: #60a77a;
+            border-radius: 50%;
+            margin-right: 7px;
+            box-shadow: 0 0 8px #60a77a;
+        }
+
+        @media(max-width: 600px) {
+
+            .world-clock-container {
+                padding: 28px 15px;
+            }
+
+            .world-clock-container h1 {
+                font-size: 29px;
+            }
+
+            .world-clock-grid {
+                gap: 12px;
+            }
+
+            .city-card {
+                min-height: 130px;
+                padding: 15px 5px;
+            }
+
+            .city-name {
+                font-size: 14px;
+            }
+
+            .city-time {
+                font-size: 21px;
+            }
+
+            .city-date {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="brand">
+            <span class="sun-icon">☀</span>
+
+            <span>
+                <strong>SUN<span>DIAL.</span></strong>
+                <small>Every Moment Matters.</small>
+            </span>
+        </a>
+
+        <nav>
+            <a href="index.html">⌂ Home</a>
+            <a href="countdown.html">⌛ Countdown</a>
+            <a href="stopwatch.html">◴ Stopwatch</a>
+            <a href="alarm.html">♧ Alarm</a>
+            <a href="worldclock.html" class="active">◎ World Clock</a>
+        </nav>
+
+        <button class="theme-toggle" onclick="toggleTheme()">
+            ☀ / ☾
+        </button>
+
+    </header>
+
+
+    <!-- WORLD CLOCK SECTION -->
+
+    <main class="world-clock-page">
+
+        <section class="world-clock-container">
+
+            <div class="world-icon">◎</div>
+
+            <h1>World Clock</h1>
+
+            <p class="world-description">
+                Explore the current time around the world.
+            </p>
+
+
+            <div class="world-clock-grid">
+
+                <!-- INDIA -->
+
+                <div class="city-card">
+
+                    <div class="city-name">🇮🇳 India</div>
+
+                    <div class="city-time" id="indiaTime">
+                        --:--:--
+                    </div>
+
+                    <div class="city-date" id="indiaDate">
+                        Loading...
+                    </div>
+
+                </div>
+
+
+                <!-- LONDON -->
+
+                <div class="city-card">
+
+                    <div class="city-name">🇬🇧 London</div>
+
+                    <div class="city-time" id="londonTime">
+                        --:--:--
+                    </div>
+
+                    <div class="city-date" id="londonDate">
+                        Loading...
+                    </div>
+
+                </div>
+
+
+                <!-- NEW YORK -->
+
+                <div class="city-card">
+
+                    <div class="city-name">🇺🇸 New York</div>
+
+                    <div class="city-time" id="newyorkTime">
+                        --:--:--
+                    </div>
+
+                    <div class="city-date" id="newyorkDate">
+                        Loading...
+                    </div>
+
+                </div>
+
+
+                <!-- TOKYO -->
+
+                <div class="city-card">
+
+                    <div class="city-name">🇯🇵 Tokyo</div>
+
+                    <div class="city-time" id="tokyoTime">
+                        --:--:--
+                    </div>
+
+                    <div class="city-date" id="tokyoDate">
+                        Loading...
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <p class="live-status">
+                <span class="live-dot"></span>
+                LIVE WORLD TIME
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>SUNDIAL<span>.</span></h2>
+
+        <p>Every Moment Matters.</p>
+
+        <small>© 2026 SUNDIAL. All rights reserved.</small>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+    <script>
+
+        /* WORLD CITY TIME ZONES */
+
+        const cities = {
+
+            india: "Asia/Kolkata",
+
+            london: "Europe/London",
+
+            newyork: "America/New_York",
+
+            tokyo: "Asia/Tokyo"
+
+        };
+
+
+        /* UPDATE WORLD CLOCKS */
+
+        function updateWorldClocks() {
+
+            for (let city in cities) {
+
+                const currentDate = new Date();
+
+                const time = currentDate.toLocaleTimeString(
+                    "en-US",
+                    {
+                        timeZone: cities[city],
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit",
+                        hour12: true
+                    }
+                );
+
+                const date = currentDate.toLocaleDateString(
+                    "en-US",
+                    {
+                        timeZone: cities[city],
+                        weekday: "short",
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric"
+                    }
+                );
+
+                document.getElementById(city + "Time").textContent =
+                    time;
+
+                document.getElementById(city + "Date").textContent =
+                    date;
+
+            }
+
+        }
+
+
+        /* INITIAL CLOCK UPDATE */
+
+        updateWorldClocks();
+
+
+        /* UPDATE EVERY SECOND */
+
+        setInterval(updateWorldClocks, 1000);
+
+    </script>
+
+</body>
+</html>

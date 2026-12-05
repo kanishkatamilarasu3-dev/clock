@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SUNDIAL | Countdown Timer</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .countdown-page {
+            min-height: 75vh;
+            padding: 55px 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .countdown-container {
+            width: 100%;
+            max-width: 950px;
+            background: #fffdf8;
+            padding: 45px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(120, 75, 42, 0.12);
+        }
+
+        .countdown-container h1 {
+            font-family: "Playfair Display", serif;
+            font-size: 38px;
+            color: #29211d;
+            margin-bottom: 10px;
+        }
+
+        .countdown-container .description {
+            color: #81766f;
+            margin-bottom: 35px;
+        }
+
+        .timer-icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .date-input {
+            width: 100%;
+            max-width: 450px;
+            padding: 15px;
+            border: 1px solid #e5cabb;
+            border-radius: 30px;
+            font-size: 15px;
+            margin-bottom: 30px;
+            background: #fff8ef;
+        }
+
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .timer-box {
+            background: #fbe9da;
+            border-radius: 18px;
+            padding: 25px 10px;
+        }
+
+        .timer-box h2 {
+            font-size: 42px;
+            color: #c66e56;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-box p {
+            color: #554941;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        .timer-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .timer-buttons button {
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .timer-buttons button:hover {
+            transform: translateY(-3px);
+        }
+
+        .timer-start {
+            background: linear-gradient(90deg, #e87524, #c94e08);
+            color: white;
+        }
+
+        .timer-pause {
+            background: #f5dfd2;
+            color: #bd571b;
+        }
+
+        .timer-reset {
+            background: white;
+            color: #bd571b;
+            border: 1px solid #e87524 !important;
+        }
+
+        #timerMessage {
+            margin-top: 25px;
+            color: #bd571b;
+            font-weight: 600;
+        }
+
+        @media(max-width: 600px) {
+            .countdown-container {
+                padding: 25px 15px;
+            }
+
+            .countdown-container h1 {
+                font-size: 28px;
+            }
+
+            .timer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .timer-box h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="brand">
+            <span class="sun-icon">☀</span>
+
+            <span>
+                <strong>SUN<span>DIAL.</span></strong>
+                <small>Every Moment Matters.</small>
+            </span>
+        </a>
+
+        <nav>
+            <a href="index.html">⌂ Home</a>
+            <a href="countdown.html" class="active">⌛ Countdown</a>
+            <a href="stopwatch.html">◴ Stopwatch</a>
+            <a href="alarm.html">♧ Alarm</a>
+            <a href="worldclock.html">◎ World Clock</a>
+        </nav>
+
+        <button class="theme-toggle" onclick="toggleTheme()">
+            ☀ / ☾
+        </button>
+
+    </header>
+
+
+    <!-- COUNTDOWN PAGE -->
+
+    <main class="countdown-page">
+
+        <section class="countdown-container">
+
+            <div class="timer-icon">⌛</div>
+
+            <h1>Countdown Timer</h1>
+
+            <p class="description">
+                Every second brings you closer to your next big moment.
+            </p>
+
+            <input
+                type="datetime-local"
+                id="pageTargetDate"
+                class="date-input"
+            >
+
+            <div class="timer-grid">
+
+                <div class="timer-box">
+                    <h2 id="pageDays">00</h2>
+                    <p>Days</p>
+                </div>
+
+                <div class="timer-box">
+                    <h2 id="pageHours">00</h2>
+                    <p>Hours</p>
+                </div>
+
+                <div class="timer-box">
+                    <h2 id="pageMinutes">00</h2>
+                    <p>Minutes</p>
+                </div>
+
+                <div class="timer-box">
+                    <h2 id="pageSeconds">00</h2>
+                    <p>Seconds</p>
+                </div>
+
+            </div>
+
+            <div class="timer-buttons">
+
+                <button class="timer-start" onclick="startPageCountdown()">
+                    ▶ Start
+                </button>
+
+                <button class="timer-pause" onclick="pausePageCountdown()">
+                    ❚❚ Pause
+                </button>
+
+                <button class="timer-reset" onclick="resetPageCountdown()">
+                    ↻ Reset
+                </button>
+
+            </div>
+
+            <p id="timerMessage">
+                Select your target date and time to begin.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h2>SUNDIAL<span>.</span></h2>
+        <p>Every Moment Matters.</p>
+        <small>© 2026 SUNDIAL. All rights reserved.</small>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+    <script>
+
+        /* SUNDIAL COUNTDOWN WITH AUTO SAVE */
+
+        let pageCountdownInterval = null;
+        let pageTargetTime = 0;
+        let pageRemaining = 0;
+        let pageRunning = false;
+
+        const dateInput = document.getElementById("pageTargetDate");
+        const message = document.getElementById("timerMessage");
+
+        const STORAGE_KEY = "sundialCountdown";
+
+
+        // SAVE COUNTDOWN DATA
+
+        function saveCountdown() {
+
+            const countdownData = {
+                date: dateInput.value,
+                targetTime: pageTargetTime,
+                remaining: pageRemaining,
+                running: pageRunning
+            };
+
+            localStorage.setItem(
+                STORAGE_KEY,
+                JSON.stringify(countdownData)
+            );
+        }
+
+
+        // DISPLAY COUNTDOWN
+
+        function updatePageCountdown() {
+
+            if (!pageRunning) return;
+
+            pageRemaining = pageTargetTime - Date.now();
+
+            if (pageRemaining <= 0) {
+
+                clearInterval(pageCountdownInterval);
+
+                pageCountdownInterval = null;
+                pageRunning = false;
+                pageRemaining = 0;
+                pageTargetTime = 0;
+
+                showPageTime();
+
+                message.textContent =
+                    "🎉 Your special moment has arrived!";
+
+                saveCountdown();
+
+                return;
+            }
+
+            const days = Math.floor(pageRemaining / 86400000);
+            const hours = Math.floor((pageRemaining / 3600000) % 24);
+            const minutes = Math.floor((pageRemaining / 60000) % 60);
+            const seconds = Math.floor((pageRemaining / 1000) % 60);
+
+            document.getElementById("pageDays").textContent =
+                String(days).padStart(2, "0");
+
+            document.getElementById("pageHours").textContent =
+                String(hours).padStart(2, "0");
+
+            document.getElementById("pageMinutes").textContent =
+                String(minutes).padStart(2, "0");
+
+            document.getElementById("pageSeconds").textContent =
+                String(seconds).padStart(2, "0");
+        }
+
+
+        // DISPLAY PAUSED TIME
+
+        function updatePausedDisplay() {
+
+            const days = Math.floor(pageRemaining / 86400000);
+            const hours = Math.floor((pageRemaining / 3600000) % 24);
+            const minutes = Math.floor((pageRemaining / 60000) % 60);
+            const seconds = Math.floor((pageRemaining / 1000) % 60);
+
+            document.getElementById("pageDays").textContent =
+                String(days).padStart(2, "0");
+
+            document.getElementById("pageHours").textContent =
+                String(hours).padStart(2, "0");
+
+            document.getElementById("pageMinutes").textContent =
+                String(minutes).padStart(2, "0");
+
+            document.getElementById("pageSeconds").textContent =
+                String(seconds).padStart(2, "0");
+        }
+
+
+        // RESET DISPLAY
+
+        function showPageTime() {
+
+            document.getElementById("pageDays").textContent = "00";
+            document.getElementById("pageHours").textContent = "00";
+            document.getElementById("pageMinutes").textContent = "00";
+            document.getElementById("pageSeconds").textContent = "00";
+        }
+
+
+        // START COUNTDOWN
+
+        function startPageCountdown() {
+
+            if (!dateInput.value) {
+
+                message.textContent =
+                    "Please select a date and time!";
+
+                return;
+            }
+
+            if (pageRunning) return;
+
+            if (pageRemaining > 0) {
+
+                pageTargetTime = Date.now() + pageRemaining;
+
+            } else {
+
+                pageTargetTime =
+                    new Date(dateInput.value).getTime();
+            }
+
+            if (!Number.isFinite(pageTargetTime) ||
+                pageTargetTime <= Date.now()) {
+
+                pageTargetTime = 0;
+
+                message.textContent =
+                    "Please select a future date!";
+
+                return;
+            }
+
+            pageRemaining = pageTargetTime - Date.now();
+
+            pageRunning = true;
+
+            message.textContent =
+                "Your countdown is running!";
+
+            clearInterval(pageCountdownInterval);
+
+            saveCountdown();
+
+            updatePageCountdown();
+
+            if (pageRunning) {
+
+                pageCountdownInterval =
+                    setInterval(updatePageCountdown, 1000);
+            }
+        }
+
+
+        // PAUSE COUNTDOWN
+
+        function pausePageCountdown() {
+
+            if (!pageRunning) return;
+
+            pageRemaining =
+                Math.max(0, pageTargetTime - Date.now());
+
+            clearInterval(pageCountdownInterval);
+
+            pageCountdownInterval = null;
+            pageRunning = false;
+            pageTargetTime = 0;
+
+            if (pageRemaining <= 0) {
+
+                pageRemaining = 0;
+
+                showPageTime();
+
+                message.textContent =
+                    "🎉 Your special moment has arrived!";
+
+            } else {
+
+                updatePausedDisplay();
+
+                message.textContent =
+                    "Countdown paused.";
+            }
+
+            saveCountdown();
+        }
+
+
+        // RESET COUNTDOWN
+
+        function resetPageCountdown() {
+
+            clearInterval(pageCountdownInterval);
+
+            pageCountdownInterval = null;
+            pageRunning = false;
+            pageTargetTime = 0;
+            pageRemaining = 0;
+
+            dateInput.value = "";
+
+            showPageTime();
+
+            message.textContent =
+                "Select your target date and time to begin.";
+
+            localStorage.removeItem(STORAGE_KEY);
+        }
+
+
+        // AUTOMATICALLY SAVE SELECTED DATE
+
+        dateInput.addEventListener("change", function () {
+
+            clearInterval(pageCountdownInterval);
+
+            pageCountdownInterval = null;
+            pageRunning = false;
+            pageTargetTime = 0;
+            pageRemaining = 0;
+
+            showPageTime();
+
+            message.textContent =
+                "Date saved! Click Start to begin.";
+
+            saveCountdown();
+        });
+
+
+        // RESTORE SAVED COUNTDOWN
+
+        function loadCountdown() {
+
+            const savedData =
+                localStorage.getItem(STORAGE_KEY);
+
+            if (!savedData) return;
+
+            try {
+
+                const data = JSON.parse(savedData);
+
+                dateInput.value = data.date || "";
+
+                pageRemaining =
+                    Number(data.remaining) || 0;
+
+                pageTargetTime =
+                    Number(data.targetTime) || 0;
+
+
+                if (data.running &&
+                    pageTargetTime > Date.now()) {
+
+                    pageRunning = true;
+
+                    message.textContent =
+                        "Your countdown is running!";
+
+                    updatePageCountdown();
+
+                    if (pageRunning) {
+
+                        pageCountdownInterval =
+                            setInterval(updatePageCountdown, 1000);
+                    }
+
+                } else if (data.running &&
+                    pageTargetTime <= Date.now()) {
+
+                    pageRunning = false;
+                    pageTargetTime = 0;
+                    pageRemaining = 0;
+
+                    showPageTime();
+
+                    message.textContent =
+                        "🎉 Your special moment has arrived!";
+
+                    saveCountdown();
+
+                } else if (pageRemaining > 0) {
+
+                    pageRunning = false;
+                    pageTargetTime = 0;
+
+                    updatePausedDisplay();
+
+                    message.textContent =
+                        "Countdown paused.";
+
+                } else if (dateInput.value) {
+
+                    pageRunning = false;
+                    pageTargetTime = 0;
+
+                    showPageTime();
+
+                    message.textContent =
+                        "Saved date restored! Click Start to begin.";
+                }
+
+            } catch (error) {
+
+                console.error(
+                    "Could not restore countdown:",
+                    error
+                );
+
+                localStorage.removeItem(STORAGE_KEY);
+            }
+        }
+
+
+        // LOAD SAVED DATA WHEN PAGE OPENS
+
+        loadCountdown();
+
+    </script>
+
+</body>
+</html>

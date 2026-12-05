@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SUNDIAL | Alarm</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        .alarm-page {
+            min-height: 75vh;
+            padding: 50px 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .alarm-container {
+            width: 100%;
+            max-width: 750px;
+            background: #fffdf8;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(120, 75, 42, 0.12);
+        }
+
+        .alarm-icon {
+            font-size: 65px;
+            margin-bottom: 12px;
+        }
+
+        .alarm-container h1 {
+            font-family: "Playfair Display", serif;
+            font-size: 38px;
+            color: #29211d;
+            margin-bottom: 10px;
+        }
+
+        .alarm-description {
+            color: #81766f;
+            margin-bottom: 30px;
+        }
+
+        .current-time-box {
+            background: linear-gradient(135deg, #392a23, #17110e);
+            border: 3px solid #ed943f;
+            border-radius: 22px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .current-time-box p {
+            color: #f5c995;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        #currentTime {
+            color: #fff3df;
+            font-size: clamp(35px, 7vw, 55px);
+            font-weight: bold;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .alarm-form {
+            max-width: 430px;
+            margin: auto;
+        }
+
+        .alarm-form label {
+            display: block;
+            text-align: left;
+            color: #554941;
+            font-weight: 600;
+            margin: 18px 0 9px;
+        }
+
+        .alarm-form input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #e5cabb;
+            border-radius: 12px;
+            font-size: 16px;
+            background: #fff8ef;
+            color: #554941;
+        }
+
+        .alarm-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .alarm-buttons button {
+            border: none;
+            padding: 14px 25px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .alarm-buttons button:hover {
+            transform: translateY(-3px);
+        }
+
+        .set-alarm-btn {
+            background: linear-gradient(90deg, #e87524, #c94e08);
+            color: white;
+        }
+
+        .clear-alarm-btn {
+            background: #f5dfd2;
+            color: #bd571b;
+        }
+
+        .stop-alarm-btn {
+            background: #302a26;
+            color: white;
+        }
+
+        #alarmMessage {
+            margin-top: 25px;
+            color: #bd571b;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .alarm-status {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fbe9da;
+            border-radius: 12px;
+            color: #554941;
+            font-size: 14px;
+        }
+
+        @media(max-width: 600px) {
+            .alarm-container {
+                padding: 25px 15px;
+            }
+
+            .alarm-container h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="index.html" class="brand">
+            <span class="sun-icon">☀</span>
+            <span>
+                <strong>SUN<span>DIAL.</span></strong>
+                <small>Every Moment Matters.</small>
+            </span>
+        </a>
+
+        <nav>
+            <a href="index.html">⌂ Home</a>
+            <a href="countdown.html">⌛ Countdown</a>
+            <a href="stopwatch.html">◴ Stopwatch</a>
+            <a href="alarm.html" class="active">♧ Alarm</a>
+            <a href="worldclock.html">◎ World Clock</a>
+        </nav>
+
+        <button class="theme-toggle" onclick="toggleTheme()">
+            ☀ / ☾
+        </button>
+
+    </header>
+
+
+    <!-- ALARM SECTION -->
+
+    <main class="alarm-page">
+
+        <section class="alarm-container">
+
+            <div class="alarm-icon">⏰</div>
+
+            <h1>Alarm Clock</h1>
+
+            <p class="alarm-description">
+                Set your time. Never miss an important moment.
+            </p>
+
+
+            <!-- CURRENT TIME -->
+
+            <div class="current-time-box">
+
+                <p>CURRENT LOCAL TIME</p>
+
+                <h2 id="currentTime">00:00:00</h2>
+
+            </div>
+
+
+            <!-- ALARM INPUT -->
+
+            <div class="alarm-form">
+
+                <label for="alarmTime">Choose Alarm Time</label>
+
+                <input type="time" id="alarmTime" required>
+
+                <label for="alarmLabel">Alarm Label</label>
+
+                <input
+                    type="text"
+                    id="alarmLabel"
+                    placeholder="Example: Wake Up, Study Time"
+                >
+
+                <div class="alarm-buttons">
+
+                    <button class="set-alarm-btn" onclick="setAlarm()">
+                        ♧ Set Alarm
+                    </button>
+
+                    <button class="clear-alarm-btn" onclick="clearAlarm()">
+                        ↻ Clear
+                    </button>
+
+                    <button class="stop-alarm-btn" onclick="stopAlarm()">
+                        ■ Stop Alarm
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="alarm-status" id="alarmStatus">
+                No alarm is currently set.
+            </div>
+
+            <p id="alarmMessage">
+                Your personal time reminder.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h2>SUNDIAL<span>.</span></h2>
+        <p>Every Moment Matters.</p>
+        <small>© 2026 SUNDIAL. All rights reserved.</small>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+    <script>
+
+        let alarmTimeout = null;
+        let alarmAudioContext = null;
+        let alarmSoundInterval = null;
+        let alarmIsRinging = false;
+        let selectedAlarm = null;
+        let selectedAlarmLabel = "";
+
+        /* UPDATE CURRENT TIME */
+
+        function updateAlarmClock() {
+
+            const now = new Date();
+
+            document.getElementById("currentTime").textContent =
+                now.toLocaleTimeString("en-US", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                    hour12: true
+                });
+        }
+
+        updateAlarmClock();
+        setInterval(updateAlarmClock, 1000);
+
+
+        /* SET ALARM */
+
+        function setAlarm() {
+
+            const input = document.getElementById("alarmTime");
+            const label = document.getElementById("alarmLabel");
+
+            if (!input.value) {
+                document.getElementById("alarmMessage").textContent =
+                    "Please select an alarm time!";
+                return;
+            }
+
+            const parts = input.value.split(":");
+            const now = new Date();
+
+            let alarmDate = new Date();
+
+            alarmDate.setHours(Number(parts[0]));
+            alarmDate.setMinutes(Number(parts[1]));
+            alarmDate.setSeconds(0);
+            alarmDate.setMilliseconds(0);
+
+            if (alarmDate <= now) {
+                alarmDate.setDate(alarmDate.getDate() + 1);
+            }
+
+            clearTimeout(alarmTimeout);
+            stopAlarmSound();
+
+            selectedAlarm = alarmDate;
+            selectedAlarmLabel = label.value.trim() || "Your Alarm";
+
+            document.getElementById("alarmStatus").textContent =
+                "Alarm set for " +
+                alarmDate.toLocaleTimeString("en-US", {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: true
+                }) + " — " + selectedAlarmLabel;
+
+            document.getElementById("alarmMessage").textContent =
+                "Your alarm is successfully scheduled!";
+
+            scheduleAlarm();
+        }
+
+
+        /* SCHEDULE ALARM */
+
+        function scheduleAlarm() {
+
+            if (!selectedAlarm) return;
+
+            const delay = selectedAlarm.getTime() - Date.now();
+
+            if (delay <= 0) {
+                ringAlarm();
+                return;
+            }
+
+            alarmTimeout = setTimeout(ringAlarm, delay);
+        }
+
+
+        /* ALARM SOUND */
+
+        function playAlarmSound() {
+
+            try {
+
+                const AudioContext =
+                    window.AudioContext || window.webkitAudioContext;
+
+                if (!AudioContext) {
+                    document.getElementById("alarmMessage").textContent =
+                        "Alarm ringing! Please stop the alarm.";
+                    return;
+                }
+
+                if (!alarmAudioContext) {
+                    alarmAudioContext = new AudioContext();
+                }
+
+                if (alarmAudioContext.state === "suspended") {
+                    alarmAudioContext.resume();
+                }
+
+                const oscillator =
+                    alarmAudioContext.createOscillator();
+
+                const gain =
+                    alarmAudioContext.createGain();
+
+                oscillator.type = "sine";
+                oscillator.frequency.value = 880;
+
+                gain.gain.value = 0.15;
+
+                oscillator.connect(gain);
+                gain.connect(alarmAudioContext.destination);
+
+                oscillator.start();
+
+                oscillator.stop(alarmAudioContext.currentTime + 0.4);
+
+            } catch (error) {
+                console.log("Audio could not play:", error);
+            }
+        }
+
+
+        /* RING ALARM */
+
+        function ringAlarm() {
+
+            alarmIsRinging = true;
+
+            document.getElementById("alarmMessage").textContent =
+                "🔔 ALARM! " + selectedAlarmLabel + " time!";
+
+            document.getElementById("alarmStatus").textContent =
+                "Your alarm is ringing!";
+
+            playAlarmSound();
+
+            alarmSoundInterval = setInterval(playAlarmSound, 900);
+        }
+
+
+        /* STOP ALARM SOUND */
+
+        function stopAlarmSound() {
+
+            clearInterval(alarmSoundInterval);
+            alarmSoundInterval = null;
+
+            if (alarmAudioContext) {
+                alarmAudioContext.close();
+                alarmAudioContext = null;
+            }
+
+            alarmIsRinging = false;
+        }
+
+
+        /* STOP ALARM */
+
+        function stopAlarm() {
+
+            clearTimeout(alarmTimeout);
+            stopAlarmSound();
+
+            selectedAlarm = null;
+
+            document.getElementById("alarmStatus").textContent =
+                "Alarm stopped.";
+
+            document.getElementById("alarmMessage").textContent =
+                "Your alarm has been stopped.";
+        }
+
+
+        /* CLEAR ALARM */
+
+        function clearAlarm() {
+
+            clearTimeout(alarmTimeout);
+            stopAlarmSound();
+
+            selectedAlarm = null;
+
+            document.getElementById("alarmTime").value = "";
+            document.getElementById("alarmLabel").value = "";
+
+            document.getElementById("alarmStatus").textContent =
+                "No alarm is currently set.";
+
+            document.getElementById("alarmMessage").textContent =
+                "Alarm cleared successfully.";
+        }
+
+    </script>
+
+</body>
+</html>

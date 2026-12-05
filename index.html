@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUNDIAL | Every Moment Matters</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="index.html" class="brand">
+            <span class="sun-icon">☀</span>
+            <span>
+                <strong>SUN<span>DIAL.</span></strong>
+                <small>Every Moment Matters.</small>
+            </span>
+        </a>
+
+        <nav>
+            <a href="index.html" class="active">⌂ Home</a>
+            <a href="countdown.html">⌛ Countdown</a>
+            <a href="stopwatch.html">◴ Stopwatch</a>
+            <a href="alarm.html">♧ Alarm</a>
+            <a href="worldclock.html">◎ World Clock</a>
+        </nav>
+
+        <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">
+            ☀ / ☾
+        </button>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+               <p class="greeting" id="greeting">
+    👋 Welcome!
+</p>
+
+                <h1>
+                    Take a moment.<br>
+                    <span>Make it count.</span>
+                </h1>
+
+                <p class="hero-subtitle">
+                    Your Personal Time Companion
+                </p>
+            </div>
+
+            <div class="digital-clock">
+                <div class="clock-heading">
+                    <span></span>
+                    LIVE DIGITAL CLOCK
+                    <span></span>
+                </div>
+
+                <div class="clock-time">
+                    <span id="clockDisplay">00:00:00</span>
+                    <small id="ampm">AM</small>
+                </div>
+
+                <div class="clock-date">
+                    <span>▦</span>
+                    <span id="dateDisplay">Loading date...</span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- COUNTDOWN SECTION -->
+        <section class="countdown-section">
+
+            <div class="hourglass">
+                <div class="hourglass-icon">⌛</div>
+                <div class="hourglass-caption">Every second counts</div>
+            </div>
+
+            <div class="countdown-controls">
+
+                <h2><span>⌛</span> Countdown Timer</h2>
+
+                <p>Count every second towards your next big moment.</p>
+
+                <input type="datetime-local" id="targetDate">
+
+                <div class="buttons">
+                    <button class="start-btn" onclick="startCountdown()">
+                        ▶ Start Countdown
+                    </button>
+
+                    <button class="reset-btn" onclick="resetCountdown()">
+                        ↻ Reset
+                    </button>
+                </div>
+
+                <p id="countdownMessage" class="countdown-message">
+                    Select a date and time to begin.
+                </p>
+
+            </div>
+
+            <div class="countdown-display">
+
+                <div class="time-box">
+                    <strong id="days">00</strong>
+                    <span>Days</span>
+                </div>
+
+                <div class="time-box">
+                    <strong id="hours">00</strong>
+                    <span>Hours</span>
+                </div>
+
+                <div class="time-box">
+                    <strong id="minutes">00</strong>
+                    <span>Minutes</span>
+                </div>
+
+                <div class="time-box">
+                    <strong id="seconds">00</strong>
+                    <span>Seconds</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FEATURE SECTION -->
+        <section class="features">
+
+            <div class="section-heading">
+                <p>EXPLORE YOUR TIME</p>
+                <h2>Make Every Moment Count</h2>
+            </div>
+
+            <div class="feature-grid">
+
+                <a href="countdown.html" class="feature-card">
+                    <span>⌛</span>
+                    <h3>Countdown</h3>
+                    <p>Count down to your special moments.</p>
+                    <small>Explore →</small>
+                </a>
+
+                <a href="stopwatch.html" class="feature-card">
+                    <span>◴</span>
+                    <h3>Stopwatch</h3>
+                    <p>Measure every second accurately.</p>
+                    <small>Explore →</small>
+                </a>
+
+                <a href="alarm.html" class="feature-card">
+                    <span>♧</span>
+                    <h3>Alarm</h3>
+                    <p>Set reminders for your daily routine.</p>
+                    <small>Explore →</small>
+                </a>
+
+                <a href="worldclock.html" class="feature-card">
+                    <span>◎</span>
+                    <h3>World Clock</h3>
+                    <p>Discover time around the world.</p>
+                    <small>Explore →</small>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>SUNDIAL<span>.</span></h2>
+        <p>Every Moment Matters.</p>
+        <small>© 2026 SUNDIAL. All rights reserved.</small>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
